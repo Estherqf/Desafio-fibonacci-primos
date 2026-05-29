@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioControl Center - Misión stelar VII</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="estrellas"></div>
+
+    <header>
+        <div class="contenedor-header">
+            <div class="insignia-mision">🪐 STELAR VII</div>
+            <h1>BIOCONTROL CENTER</h1>
+            <p class="subtitulo">Misión de Astro-Biología • Domo Hidropónico Marciano</p>
+                Bienvenido al panel de control computarizado del invernadero de la colonia. Minimizamos anomalías biológicas y optimizamos recursos escasos mediante la aplicación de patrones matemáticos avanzados: la <strong>Sucesión de Fibonacci</strong> para predecir la biomasa y los <strong>Números Primos</strong> para burlar la adaptación de plagas alienígenas.
+            </p>
+            <p class="subtitulo">Por: Quiroga Flores Ruth Esther</p>
+        </div>
+        
+        <nav>
+            <a href="#seccion-fibonacci" class="nav-link">1. Bio-Max (Fibonacci)</a>
+            <a href="#seccion-primos" class="nav-link">2. Riego Lunar (Primos)</a>
+            <a href="#seccion-combinado" class="nav-link">3. Cosecha Maestra (Combinado)</a>
+            <a href="#seccion-enlaces" class="nav-link">4. Enlaces de Misión</a>
+        </nav>
+    </header>
+
+    <main class="contenedor-principal">
+        
+        <section id="seccion-fibonacci" class="tarjeta-modulo">
+            <div class="decoracion-planta">🌿 MODULO_01</div>
+            <h2>1. Simulador de Ramificación y Balance de Gases (Fibonacci)</h2>
+            
+            <div class="contenedor-grid-info">
+                <div class="contexto">
+                    <h3>Contexto del Problema:</h3>
+                    <p>Las plantas modificadas dividen sus ramas según la secuencia de Fibonacci. Cada rama absorbe 0.5 kg de CO₂ y, mediante fotosíntesis, libera 0.35 kg de Oxígeno puro ($O_2$). Necesitamos proyectar matemáticamente el soporte de vida gaseoso en el domo.</p>
+                </div>
+
+                <div class="explicacion-algoritmo">
+                    <h3>¿Cómo funciona el algoritmo?</h3>
+                    <p>La naturaleza suma los estados pasados para construir el futuro. El sistema inicializa dos variables en 0 y 1 ramas. Mediante un bucle controlado, suma secuencialmente los dos últimos resultados ($A + B = Siguiente$) para proyectar la estructura biológica tridimensional de la planta ciclo a ciclo.</p>
+                </div>
+            </div>
+
+            <div class="contenedor-tecnico">
+                <h4>💻 Plano Lógico del Algoritmo (Pseudocódigo)</h4>
+                <pre class="codigo-tecnico">
+Algoritmo CalcularRamificacionYOxigeno
+    Leer ciclosUsuario
+    Variables: a <- 0, b <- 1, siguiente <- 0
+    Para i <- 1 Hasta ciclosUsuario Con Paso 1 Hacer
+        ramasActuales <- a
+        co2 <- ramasActuales * 0.5
+        oxigeno <- co2 * 0.7
+        Mostrar "Ciclo i: ramasActuales, CO2: co2 kg, O2: oxigeno kg"
+        siguiente <- a + b
+        a <- b
+        b <- siguiente
+    FinPara
+FinAlgoritmo</pre>
+            </div>
+
+            <form id="form-fibonacci" class="formulario-control">
+                <div class="campo-control">
+                    <label for="input-ciclos">Cantidad de ciclos biológicos a simular:</label>
+                    <input type="number" id="input-ciclos" min="1" max="40" placeholder="Ej. 12" required>
+                </div>
+                <button type="submit" class="btn-ejecutar">🚀 Iniciar Simulación Atmosférica</button>
+            </form>
+
+            <h3>Resultados del Escaneo de Biomasa:</h3>
+            <div id="resultado-fibonacci" class="panel-resultado">Esperando telemetría...</div>
+
+            <div class="conclusion">
+                <p><strong>Conclusión del Sistema:</strong> Este modelado permite regular las válvulas de aireación artificial. Si los ciclos proyectados bajan de un umbral crítico, el domo requerirá inyección externa de oxígeno.</p>
+            </div>
+        </section>
+
+        <section id="seccion-primos" class="tarjeta-modulo">
+            <div class="decoracion-planta">🛰️ MODULO_02</div>
+            <h2>2. Sistema de Riego Asíncrono Lunar (Números Primos)</h2>
+            
+            <div class="contenedor-grid-info">
+                <div class="contexto">
+                    <h3>Contexto del Problema:</h3>
+                    <p>Los parásitos locales desarrollan inmunidad si el riego ocurre en días predecibles. Por ello, se riega solo en los días que son <strong>números primos</strong>. Sin embargo, si un día primo coincide con la Luna Llena de Phobos (días múltiplos de 5), la humedad combinada acelera la mutación de las plagas.</p>
+                </div>
+
+                <div class="explicacion-algoritmo">
+                    <h3>¿Cómo funciona el algoritmo?</h3>
+                    <p>El sistema ejecuta un bucle numérico del 1 hasta el límite del mes. Evalúa si cada número es divisible solo entre 1 y sí mismo usando el operador residuo (<code>%</code>). Si pasa la prueba, es primo (Día de Riego). Luego, evalúa si es divisible exactamente entre 5 para determinar la influencia orbital de la Luna Llena.</p>
+                </div>
+            </div>
+
+            <div class="contenedor-tecnico">
+                <h4>💻 Plano Lógico del Algoritmo (Pseudocódigo)</h4>
+                <pre class="codigo-tecnico">
+Algoritmo ProgramarRiegoLunar
+    Leer diasTotalesMes
+    Para dia <- 1 Hasta diasTotalesMes Con Paso 1 Hacer
+        Si EsPrimo(dia) Entonces
+            Si (dia MOD 5 == 0) Entonces
+                Mostrar "Día dia: 🌕 RIEGO + ALERTA MUTACIÓN LUNAR"
+            Sino
+                Mostrar "Día dia: 💧 RIEGO SEGURO ACTIVADO"
+            FinSi
+        Sino
+            Mostrar "Día dia: 🚫 VALVULAS CERRADAS (SECO)"
+        FinSi
+    FinPara
+FinAlgoritmo</pre>
+            </div>
+
+            <form id="form-primos" class="formulario-control">
+                <div class="campo-control">
+                    <label for="input-dias-mes">Días totales del mes del calendario marciano:</label>
+                    <input type="number" id="input-dias-mes" min="2" max="100" placeholder="Ej. 30" required>
+                </div>
+                <button type="submit" class="btn-ejecutar">💧 Sincronizar Aspersores</button>
+            </form>
+
+            <h3>Calendario Hidropónico Programado:</h3>
+            <div id="resultado-primos" class="panel-resultado">Esperando parámetros de órbita satelital...</div>
+
+            <div class="conclusion">
+                <p><strong>Conclusión del Sistema:</strong> El riego en intervalos primos interrumpe el ciclo reproductivo de la plaga. Protege el 98% de los sembradíos sin emplear pesticidas contaminantes.</p>
+            </div>
+        </section>
+
+        <section id="seccion-combinado" class="tarjeta-modulo">
+            <div class="decoracion-planta">🧪 MODULO_03</div>
+            <h2>3. Monitor de Bio-Alquimia y Cosecha Óptima (Fibonacci + Primos)</h2>
+            
+            <div class="contenedor-grid-info">
+                <div class="contexto">
+                    <h3>Contexto del Problema:</h3>
+                    <p>Las raíces medicinales sintetizan su máxima concentración farmacéutica en momentos moleculares de simetría cuántica. Esto sucede cuando la cantidad de especímenes nacidos (Sucesión de Fibonacci) coincide con una pureza numérica absoluta (Número Primo).</p>
+                </div>
+
+                <div class="explicacion-algoritmo">
+                    <h3>¿Cómo funciona el algoritmo?</h3>
+                    <p>Este algoritmo unifica ambos motores lógicos. Un bucle principal calcula la serie de Fibonacci paso a paso. En el mismo instante en que se genera cada número de población, éste es enviado directamente a la subfunción de testeo de primalidad. Si cumple ambas condiciones matemáticas, se cataloga como una "Generación Crítica de Cosecha".</p>
+                </div>
+            </div>
+
+            <div class="contenedor-tecnico">
+                <h4>💻 Plano Lógico del Algoritmo (Pseudocódigo)</h4>
+                <pre class="codigo-tecnico">
+Algoritmo BioEscanerCombinado
+    Leer generacionesAEscandear
+    Variables: a <- 0, b <- 1
+    Para g <- 1 Hasta generacionesAEscandear Con Paso 1 Hacer
+        poblacionActual <- a
+        Si EsPrimo(poblacionActual) Entonces
+            Mostrar "Generación g: poblacionActual -> ✨ ALERTA: COSECHA EXCELENTE"
+        Sino
+            Mostrar "Generación g: poblacionActual -> Maduración estándar"
+        FinSi
+        siguiente <- a + b
+        a <- b
+        b <- siguiente
+    FinPara
+FinAlgoritmo</pre>
+            </div>
+
+            <form id="form-combinado" class="formulario-control">
+                <div class="campo-control">
+                    <label for="input-generaciones">Número de generaciones de biomasa a escanear:</label>
+                    <input type="number" id="input-generaciones" min="1" max="35" placeholder="Ej. 15" required>
+                </div>
+                <button type="submit" class="btn-ejecutar">🧬 Ejecutar Escaneo Cuántico</button>
+            </form>
+
+            <h3>Monitor del Bio-Escaner en Tiempo Real:</h3>
+            <div id="resultado-combinado" class="panel-resultado">Esperando inicialización de espectrometría...</div>
+
+            <div class="conclusion">
+                <p><strong>Conclusión del Sistema:</strong> Extraer la biomasa medicinal fuera de estos picos moleculares anula sus efectos curativos, inutilizando el lote para uso médico de la tripulación.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer id="seccion-enlaces">
+        <div class="contenedor-footer">
+            <h3>Sincronización de Terminal y Despliegue</h3>
+            <p>Repositorio oficial de código y plataforma en la nube de la Misión Espacial Stelar VII.</p>
+            
+            <div class="caja-enlaces">
+                <a href="https://github.com/Estherqf/desafio-fibonacci-primos" target="_blank" class="btn-enlace github">📂 Repositorio GitHub</a>
+                <a href="https://Estherqf.github.io/desafio-fibonacci-primos/" target="_blank" class="btn-enlace web">🚀 Servidor en Vivo</a>
+            </div>
+            
+            <p class="copyright">&copy; 2026 - Misión de Exploración Bio-Marciana • Diseñado HTML5, CSS y JavaScript.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
